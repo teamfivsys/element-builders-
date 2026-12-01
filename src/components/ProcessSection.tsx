@@ -1,0 +1,121 @@
+import { motion } from 'motion/react';
+import { PROCESS_STAGES } from '../data/projects';
+import { ResilientImage } from './ResilientImage';
+import { ARCHITECTURAL_EASE, BlockReveal, SECTION_VIEWPORT, SectionReveal } from './ScrollReveal';
+
+export function ProcessSection() {
+  return (
+    <section id="process" className="py-16 lg:py-24 bg-[#F8FAFC] border-b border-slate-200/80">
+      <SectionReveal className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={SECTION_VIEWPORT}
+          transition={{ duration: 0.55, ease: ARCHITECTURAL_EASE }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+        >
+          <div className="max-w-2xl">
+            <p className="text-sm font-medium text-[#0097A7] mb-2">
+              On-Site Process &amp; Accountability
+            </p>
+            <h2
+              className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight"
+              style={{ textWrap: 'balance' }}
+            >
+              From Bhoomi Pooja to key handover, documented at every milestone.
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
+            Real moments from our project sites and studio—combining traditional site ceremonies, disciplined stone masonry, and direct leadership accountability.
+          </p>
+        </motion.div>
+
+        {/* 4-Stage Real Photography Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {PROCESS_STAGES.map((stage, index) => (
+            <motion.article
+              key={stage.step}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={SECTION_VIEWPORT}
+              transition={{
+                duration: 0.55,
+                delay: index * 0.08,
+                ease: ARCHITECTURAL_EASE,
+              }}
+              className="group bg-white border border-slate-200 hover:border-slate-300 transition-colors duration-200 rounded-xl overflow-hidden flex flex-col"
+            >
+              <div className="aspect-[4/5] w-full bg-slate-100 overflow-hidden">
+                <ResilientImage
+                  src={stage.image}
+                  alt={stage.imageAlt}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div className="font-mono text-xs font-medium text-[#0097A7] mb-1">
+                    {stage.step}
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 tracking-tight">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                    {stage.description}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 text-xs font-medium text-slate-500">
+                  {stage.deliverable}
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        {/* Adjacent Client & Engineering Proof */}
+        <div className="mt-10 pt-10 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <BlockReveal
+            delay={0.04}
+            className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6"
+          >
+            <blockquote className="text-base sm:text-lg text-slate-800 leading-relaxed font-normal">
+              &ldquo;Element Builders handled our entire 2,650 sq. ft. home from the first site pooja through granite steps, teakwood joinery, and final handover. Every material change was discussed up front in their office with clear billing—we moved in on schedule without unexpected cost escalations.&rdquo;
+            </blockquote>
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100 text-sm">
+              <div>
+                <div className="font-semibold text-slate-900">Rajesh &amp; Meera Nair</div>
+                <div className="text-xs text-slate-500">Homeowners · Contemporary Courtyard Residence</div>
+              </div>
+              <div className="font-mono text-xs text-slate-500 tabular-nums">
+                2,650 sq. ft. · Delivered in 11 months
+              </div>
+            </div>
+          </BlockReveal>
+
+          <BlockReveal
+            delay={0.14}
+            className="bg-[#0B2559] text-white rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6"
+          >
+            <div>
+              <p className="text-xs font-medium text-cyan-300 mb-2">
+                Site Engineering Standard
+              </p>
+              <h3 className="font-display text-xl font-bold tracking-tight mb-3">
+                Built for tropical monsoons and red laterite soil.
+              </h3>
+              <p className="text-sm text-slate-200 leading-relaxed">
+                We depth-test every footing, apply multi-coat terrace ponding waterproofing, and detail overhanging eaves to protect exterior plaster for decades.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-white/15 flex items-center justify-between text-xs text-slate-200 tabular-nums">
+              <span>Anti-Termite Pre-Treatment</span>
+              <span className="font-mono text-cyan-300">IS-6313 Spec</span>
+            </div>
+          </BlockReveal>
+        </div>
+      </SectionReveal>
+    </section>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Element Builders",
+  "description": "Custom residential architecture, gated villa enclaves, and turnkey home construction by Element Builders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
