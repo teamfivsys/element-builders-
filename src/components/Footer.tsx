@@ -81,7 +81,21 @@ export function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {currentYear} Element Builders. All rights reserved.</p>
-          <p>15+ Years in Kochi · Custom Residences · Gated Villa Enclaves</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>15+ Years in Kochi · Custom Residences · Gated Villa Enclaves</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              Listed on{' '}
+              <a
+                href="https://kdial.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-300 hover:text-white underline underline-offset-2 transition-colors"
+              >
+                kdial.in
+              </a>
+            </span>
+          </p>
         </div>
       </SectionReveal>
     </footer>
