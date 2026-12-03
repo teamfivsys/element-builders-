@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Check, MessageCircle, X } from 'lucide-react';
+import { ArrowUpRight, Check, Phone, X } from 'lucide-react';
 import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_HREF,
   PROJECTS,
   getWhatsAppHref,
   type ProjectCategory,
@@ -9,6 +11,7 @@ import {
 } from '../data/projects';
 import { ResilientImage } from './ResilientImage';
 import { ARCHITECTURAL_EASE, SECTION_VIEWPORT, SectionReveal } from './ScrollReveal';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface PortfolioSectionProps {
   onSelectProjectForInquiry: (projectTitle: string, areaSqFt: number) => void;
@@ -296,15 +299,24 @@ export function PortfolioSection({ onSelectProjectForInquiry }: PortfolioSection
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                   <a
+                    href={CONTACT_PHONE_HREF}
+                    aria-label={`Call Element Builders on ${CONTACT_PHONE_DISPLAY}`}
+                    title={`Call ${CONTACT_PHONE_DISPLAY}`}
+                    className="w-11 h-11 rounded-full bg-[#0B2559] hover:bg-[#091d47] text-white inline-flex items-center justify-center transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0097A7]"
+                  >
+                    <Phone className="w-5 h-5" aria-hidden="true" />
+                  </a>
+                  <a
                     href={getWhatsAppHref(
                       `Hello Element Builders, I'm interested in the ${selectedProject.title} (${selectedProject.areaSqFt.toLocaleString()} sq. ft.) plan.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#0F766E] bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    aria-label={`Ask about ${selectedProject.title} on WhatsApp`}
+                    title={`WhatsApp ${CONTACT_PHONE_DISPLAY}`}
+                    className="w-11 h-11 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white inline-flex items-center justify-center transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
                   >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    <span>WhatsApp</span>
+                    <WhatsAppIcon className="w-5 h-5" />
                   </a>
                   <button
                     type="button"

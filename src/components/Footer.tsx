@@ -1,3 +1,4 @@
+import { Phone } from 'lucide-react';
 import {
   BRAND_LOGO,
   CONTACT_PHONE_DISPLAY,
@@ -5,6 +6,7 @@ import {
   getWhatsAppHref,
 } from '../data/projects';
 import { SectionReveal } from './ScrollReveal';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -27,22 +29,31 @@ export function Footer() {
               <div className="font-display text-lg font-bold text-white tracking-tight">
                 Element Builders
               </div>
-              <p className="text-xs text-slate-300 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span>Kakkanad · Infopark · Aluva</span>
-                <span aria-hidden="true">·</span>
-                <a href={CONTACT_PHONE_HREF} className="font-mono hover:text-white tabular-nums">
-                  Call {CONTACT_PHONE_DISPLAY}
-                </a>
-                <span aria-hidden="true">·</span>
-                <a
-                  href={getWhatsAppHref()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-cyan-300 hover:text-white font-medium"
-                >
-                  WhatsApp
-                </a>
-              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-300">
+                <span>Kakkanad · Infopark · Aluva · {CONTACT_PHONE_DISPLAY}</span>
+                <div className="inline-flex items-center gap-2">
+                  <a
+                    href={CONTACT_PHONE_HREF}
+                    aria-label={`Call Element Builders on ${CONTACT_PHONE_DISPLAY}`}
+                    title={`Call ${CONTACT_PHONE_DISPLAY}`}
+                    className="w-10 h-10 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-white inline-flex items-center justify-center transition-colors shrink-0"
+                  >
+                    <Phone className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={getWhatsAppHref(
+                      'Hello Element Builders, I would like to discuss a construction project.'
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Chat with Element Builders on WhatsApp (${CONTACT_PHONE_DISPLAY})`}
+                    title={`WhatsApp ${CONTACT_PHONE_DISPLAY}`}
+                    className="w-10 h-10 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white inline-flex items-center justify-center transition-colors shrink-0"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 

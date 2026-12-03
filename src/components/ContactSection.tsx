@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import {
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
@@ -8,6 +8,7 @@ import {
 } from '../data/projects';
 import { OfficeLocationMap } from './OfficeLocationMap';
 import { BlockReveal, SectionReveal } from './ScrollReveal';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ContactSectionProps {
   prefilledScope: string;
@@ -41,6 +42,7 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState('');
 
   useEffect(() => {
     if (prefilledScope) {
@@ -73,18 +75,46 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
     return nextErrors;
   };
 
+  const buildQuoteWhatsAppMessage = (data: FormState): string => {
+    const lines = [
+      'Hello Element Builders,',
+      '',
+      'New Project Quotation & Site Visit Inquiry:',
+      `Name: ${data.fullName.trim()}`,
+      `Phone / WhatsApp: ${data.phone.trim()}`,
+      `Email: ${data.email.trim()}`,
+      `Plot Location: ${data.plotLocation.trim()}`,
+      `Project Scope: ${data.projectType}`,
+    ];
+    if (data.notes.trim()) {
+      lines.push(`Details / Plot Notes: ${data.notes.trim()}`);
+    }
+    return lines.join('\n');
+  };
+
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length === 0) {
+      const whatsappHref = getWhatsAppHref(buildQuoteWhatsAppMessage(form));
+      setSubmittedWhatsAppUrl(whatsappHref);
       setSubmitted(true);
+
+      const anchor = document.createElement('a');
+      anchor.href = whatsappHref;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
     }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setSubmittedWhatsAppUrl('');
     setForm({
       fullName: '',
       phone: '',
@@ -130,13 +160,14 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
                       {CONTACT_PHONE_DISPLAY}
                     </a>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="flex items-center gap-2.5">
                     <a
                       href={CONTACT_PHONE_HREF}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0B2559] hover:bg-[#091d47] rounded-lg transition-colors"
+                      aria-label={`Call Element Builders on ${CONTACT_PHONE_DISPLAY}`}
+                      title={`Call ${CONTACT_PHONE_DISPLAY}`}
+                      className="w-11 h-11 rounded-full bg-[#0B2559] hover:bg-[#091d47] text-white inline-flex items-center justify-center transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0097A7]"
                     >
-                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Call Now</span>
+                      <Phone className="w-5 h-5" aria-hidden="true" />
                     </a>
                     <a
                       href={getWhatsAppHref(
@@ -144,10 +175,11 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors"
+                      aria-label={`Chat with Element Builders on WhatsApp (${CONTACT_PHONE_DISPLAY})`}
+                      title={`WhatsApp ${CONTACT_PHONE_DISPLAY}`}
+                      className="w-11 h-11 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white inline-flex items-center justify-center transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
                     >
-                      <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Chat on WhatsApp</span>
+                      <WhatsAppIcon className="w-5 h-5" />
                     </a>
                   </div>
                 </div>
@@ -200,12 +232,12 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
 
                 <div>
                   <h3 className="font-display text-2xl font-bold text-slate-900">
-                    Estimate request received
+                    Quotation inquiry ready on WhatsApp
                   </h3>
                   <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg">
-                    Thank you, <span className="font-semibold text-slate-900">{form.fullName}</span>. Our project engineering team has logged your inquiry for{' '}
-                    <span className="font-semibold text-slate-900">{form.plotLocation}</span> ({form.projectType}) and will reach out on{' '}
-                    <span className="font-mono text-slate-900">{form.phone}</span> within 1 business day.
+                    Thank you, <span className="font-semibold text-slate-900">{form.fullName}</span>. Your quotation details for{' '}
+                    <span className="font-semibold text-slate-900">{form.plotLocation}</span> ({form.projectType}) have been prepared for WhatsApp{' '}
+                    <span className="font-mono text-slate-900">{CONTACT_PHONE_DISPLAY}</span>.
                   </p>
                 </div>
 
@@ -216,13 +248,26 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
                   </div>
                 )}
 
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#0B2559] bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
-                >
-                  Submit Another Inquiry
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  {submittedWhatsAppUrl && (
+                    <a
+                      href={submittedWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                      <span>Open in WhatsApp</span>
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#0B2559] bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+                  >
+                    Submit Another Inquiry
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -355,13 +400,14 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <p className="text-xs text-slate-500">
-                    No spam. Direct follow-up by an Element Builders civil engineer.
+                    Submits directly to Element Builders on WhatsApp ({CONTACT_PHONE_DISPLAY}).
                   </p>
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#0B2559] hover:bg-[#091d47] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Request Site Visit &amp; Quote
+                    <WhatsAppIcon className="w-4 h-4" />
+                    <span>Send Quote via WhatsApp</span>
                   </button>
                 </div>
               </form>

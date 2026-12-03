@@ -47,11 +47,41 @@ export interface VideoStory {
   highlights: string[];
 }
 
+export interface FounderProfile {
+  name: string;
+  role: string;
+  company: string;
+  image: string;
+  imageAlt: string;
+  quote: string;
+  bio: string;
+  credentials: string[];
+}
+
 export const BRAND_LOGO = '/assets/aistudio/IMG-20261126-WA0192_2b7fb33d.jpg';
 export const CONTACT_PHONE_DISPLAY = '+91 98460 98472';
 export const CONTACT_PHONE_HREF = 'tel:+919846098472';
 export const CONTACT_WHATSAPP_HREF = 'https://wa.me/919846098472';
-export const OFFICE_SHARE_MAP_URL = 'https://maps.app.goo.gl/LtWVTKEiE5uezqx8A?g_st=ac';
+export const STUDIO_PLACE_ID = 'ChIJM_vOzgcNCDsRlJ5g2sQibUM';
+export const STUDIO_CID = '4858577285587345044';
+export const STUDIO_ADDRESS =
+  '1C, CVC, Oppo Airmen Selection Center, Elohim Manor, Vayu Sena Rd, Thrikkakara, Vazhakkala, Kakkanad, Kochi, Keralam 682030, India';
+export const OFFICE_SHARE_MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=Element+Builders&query_place_id=ChIJM_vOzgcNCDsRlJ5g2sQibUM';
+export const OFFICE_DIRECTIONS_URL =
+  'https://www.google.com/maps/dir/?api=1&destination=Element+Builders&destination_place_id=ChIJM_vOzgcNCDsRlJ5g2sQibUM';
+
+export const FOUNDER_PROFILE: FounderProfile = {
+  name: 'Hareesh Vigneshwar',
+  role: 'Managing Partner',
+  company: 'Element Builders',
+  image: '/assets/aistudio/file_0000000029a48208989db5dac0273203_c73fb2d6.png',
+  imageAlt: 'Portrait of Hareesh Vigneshwar, Managing Partner at Element Builders',
+  quote:
+    'A home is built once for generations—every stone foundation, material specification, and milestone schedule deserves personal engineering accountability from day one.',
+  bio: 'Leading Element Builders across Kakkanad, Infopark, and Aluva for over 15 years, Hareesh Vigneshwar personally oversees structural planning, transparent BOQ documentation, and on-site execution from Bhoomi Pooja through key handover.',
+  credentials: ['Element Builders · Kochi', '15+ Years Residential Execution', 'Turnkey Design & Build'],
+};
 
 export function getWhatsAppHref(message?: string): string {
   if (!message) return CONTACT_WHATSAPP_HREF;

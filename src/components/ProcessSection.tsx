@@ -1,11 +1,11 @@
 import { motion } from 'motion/react';
-import { PROCESS_STAGES } from '../data/projects';
+import { FOUNDER_PROFILE, PROCESS_STAGES } from '../data/projects';
 import { ResilientImage } from './ResilientImage';
 import { ARCHITECTURAL_EASE, BlockReveal, SECTION_VIEWPORT, SectionReveal } from './ScrollReveal';
 
 export function ProcessSection() {
   return (
-    <section id="process" className="py-16 lg:py-24 bg-[#F8FAFC] border-b border-slate-200/80">
+    <section id="process" className="py-16 lg:py-24 bg-[#F8FAFC] border-b border-slate-200/80 scroll-mt-16">
       <SectionReveal className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -74,8 +74,55 @@ export function ProcessSection() {
           ))}
         </div>
 
+        {/* Managing Partner Leadership Feature */}
+        <BlockReveal delay={0.06} className="mt-10 pt-10 border-t border-slate-200">
+          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-4 aspect-square lg:aspect-auto lg:min-h-[340px] bg-slate-100 overflow-hidden">
+              <ResilientImage
+                src={FOUNDER_PROFILE.image}
+                alt={FOUNDER_PROFILE.imageAlt}
+                fallbackLabel={FOUNDER_PROFILE.name}
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+
+            <div className="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="space-y-1.5">
+                  <p className="text-sm font-medium text-[#0097A7]">
+                    {FOUNDER_PROFILE.role}
+                  </p>
+                  <h3
+                    className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
+                    style={{ textWrap: 'balance' }}
+                  >
+                    {FOUNDER_PROFILE.name}
+                  </h3>
+                </div>
+
+                <blockquote className="text-base sm:text-lg text-slate-800 leading-relaxed font-normal max-w-[65ch]">
+                  &ldquo;{FOUNDER_PROFILE.quote}&rdquo;
+                </blockquote>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-[65ch]">
+                  {FOUNDER_PROFILE.bio}
+                </p>
+              </div>
+
+              <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-500">
+                {FOUNDER_PROFILE.credentials.map((item, idx) => (
+                  <span key={item} className="inline-flex items-center gap-3">
+                    {idx > 0 && <span aria-hidden="true">·</span>}
+                    <span>{item}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </BlockReveal>
+
         {/* Adjacent Client & Engineering Proof */}
-        <div className="mt-10 pt-10 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
           <BlockReveal
             delay={0.04}
             className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6"
