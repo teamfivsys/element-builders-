@@ -77,13 +77,17 @@ export function ProcessSection() {
         {/* Managing Partner Leadership Feature */}
         <BlockReveal delay={0.06} className="mt-10 pt-10 border-t border-slate-200">
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-4 aspect-square lg:aspect-auto lg:min-h-[340px] bg-slate-100 overflow-hidden">
-              <ResilientImage
-                src={FOUNDER_PROFILE.image}
-                alt={FOUNDER_PROFILE.imageAlt}
-                fallbackLabel={FOUNDER_PROFILE.name}
-                className="w-full h-full object-cover object-top"
-              />
+            <div className="lg:col-span-4 p-5 sm:p-6 lg:p-7 bg-[#F8FAFC] border-b lg:border-b-0 lg:border-r border-slate-200/80 flex items-center justify-center">
+              <div className="w-full max-w-[340px] lg:max-w-none aspect-square lg:aspect-auto lg:h-full lg:min-h-[320px] p-1.5 bg-white border border-slate-300 rounded-xl shadow-[0_2px_10px_rgba(15,23,42,0.06)]">
+                <div className="w-full h-full rounded-lg overflow-hidden border border-slate-200/80 bg-slate-100">
+                  <ResilientImage
+                    src={FOUNDER_PROFILE.image}
+                    alt={FOUNDER_PROFILE.imageAlt}
+                    fallbackLabel={FOUNDER_PROFILE.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
             </div>
 
             <div className="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-between gap-6">
