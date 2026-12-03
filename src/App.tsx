@@ -11,6 +11,7 @@ import { PortfolioSection } from './components/PortfolioSection';
 import { VideoShowcaseSection } from './components/VideoShowcaseSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProcessSection } from './components/ProcessSection';
+import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { QuickContactDock } from './components/QuickContactDock';
@@ -23,6 +24,24 @@ export default function App() {
   useEffect(() => {
     const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
     window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
+
+    const canonicalHref = `${window.location.origin}${window.location.pathname}`;
+    let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.rel = 'canonical';
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.href = canonicalHref;
+
+    let ogUrlMeta = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrlMeta) {
+      ogUrlMeta = document.createElement('meta');
+      ogUrlMeta.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrlMeta);
+    }
+    ogUrlMeta.content = canonicalHref;
+
     return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
   }, []);
 
@@ -68,6 +87,7 @@ export default function App() {
           <VideoShowcaseSection />
           <ServicesSection />
           <ProcessSection />
+          <FaqSection />
           <ContactSection
             prefilledScope={prefilledScope}
             prefilledArea={prefilledArea}

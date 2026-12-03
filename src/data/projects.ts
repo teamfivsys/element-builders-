@@ -525,3 +525,42 @@ export const PROCESS_STAGES: ProcessStage[] = [
     deliverable: 'As-built drawings, warranty & final key handover',
   },
 ];
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQS: FaqItem[] = [
+  {
+    question: 'What turnkey residential construction services does Element Builders provide in Kochi?',
+    answer:
+      'Element Builders delivers single-contract residential construction in Kochi, covering plot inspection, Vastu-aligned 2D floor plans, 3D elevations, local panchayat or municipal permit drawings, excavation, laterite or RCC foundation works, plumbing, electrical, custom teakwood joinery, and final key handover.',
+  },
+  {
+    question: 'Which locations around Kochi does Element Builders serve?',
+    answer:
+      'Operating from Kakkanad for over 15 years, Element Builders constructs custom independent homes and gated villa communities—including Element Signature, Element Paradise, Element Nalanda, Element Meadows, and Element Iris—across Kakkanad, Infopark, Thrikkakara, Vazhakkala, Aluva, and greater Ernakulam.',
+  },
+  {
+    question: 'How does Element Builders structure project pricing and prevent cost overruns?',
+    answer:
+      'Before construction begins, every steel grade, cement brand, tile allowance, sanitaryware line, and timber specification is documented in a signed fixed-rate Bill of Quantities (BOQ) alongside a stage-wise milestone payment chart, preventing mid-build pricing surprises.',
+  },
+  {
+    question: 'What structural and Kerala monsoon protection standards are followed?',
+    answer:
+      'Every home undergoes trench-depth soil and bearing checks suited to red laterite terrain, IS-6313 pre-construction anti-termite treatment, mechanical needle-vibrator concrete compaction, terrace ponding waterproofing tests, and overhanging eave detailing engineered for heavy Kerala monsoons.',
+  },
+  {
+    question: 'How long does a custom 3 BHK or 4 BHK villa take to build, and what warranty is included?',
+    answer:
+      'Depending on plot terrain and built-up area (typically 2,240 to 2,920 sq. ft.), turnkey villas are delivered in 10 to 12 months. Completed homes include as-built drawings, quality audit sign-offs, and a 5-year structural and terrace waterproofing warranty.',
+  },
+  {
+    question: 'Where is the Element Builders office located and how can I schedule a consultation?',
+    answer:
+      'The Element Builders studio is located at 1C, CVC, opposite the Airmen Selection Center, Elohim Manor, Vayu Sena Rd, Kakkanad, Kochi, Kerala 682030 (open Monday to Saturday, 9:30 AM – 6:00 PM). You can call or message +91 98460 98472 on WhatsApp to arrange a site check or BOQ review.',
+  },
+];
+

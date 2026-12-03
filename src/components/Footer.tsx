@@ -70,6 +70,9 @@ export function Footer() {
             <a href="#process" className="hover:text-white transition-colors whitespace-nowrap">
               Process
             </a>
+            <a href="#faq" className="hover:text-white transition-colors whitespace-nowrap">
+              FAQ
+            </a>
             <a href="#contact" className="hover:text-white transition-colors whitespace-nowrap">
               Contact
             </a>
