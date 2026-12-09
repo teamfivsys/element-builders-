@@ -3,9 +3,12 @@ import {
   BRAND_LOGO,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
+  FACEBOOK_URL,
   getWhatsAppHref,
+  INSTAGRAM_URL,
 } from '../data/projects';
 import { SectionReveal } from './ScrollReveal';
+import { FacebookIcon, InstagramIcon } from './SocialIcons';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Footer() {
@@ -23,6 +26,9 @@ export function Footer() {
             <img
               src={BRAND_LOGO}
               alt="Element Builders"
+              width={40}
+              height={40}
+              decoding="async"
               className="w-10 h-10 rounded-full object-cover bg-white p-0.5"
             />
             <div>
@@ -51,6 +57,26 @@ export function Footer() {
                     className="w-10 h-10 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white inline-flex items-center justify-center transition-colors shrink-0"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Element Builders on Instagram"
+                    title="Instagram (@element_builders01)"
+                    className="w-10 h-10 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-white inline-flex items-center justify-center transition-colors shrink-0"
+                  >
+                    <InstagramIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={FACEBOOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Element Builders on Facebook"
+                    title="Facebook (Element Builders)"
+                    className="w-10 h-10 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-white inline-flex items-center justify-center transition-colors shrink-0"
+                  >
+                    <FacebookIcon className="w-4 h-4" />
                   </a>
                 </div>
               </div>

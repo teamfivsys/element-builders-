@@ -63,7 +63,7 @@ export function PortfolioSection({ onSelectProjectForInquiry }: PortfolioSection
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
         >
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#0097A7] mb-2">
+            <p className="text-sm font-medium text-[#007582] mb-2">
               Selected Works &amp; Villa Elevations
             </p>
             <h2
@@ -141,10 +141,10 @@ export function PortfolioSection({ onSelectProjectForInquiry }: PortfolioSection
 
                   <div className="p-6 flex flex-col flex-1 justify-between gap-4">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2 tabular-nums">
-                        <span className="font-mono text-slate-400">{displayIndex}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-2 tabular-nums">
+                        <span className="font-mono text-slate-600">{displayIndex}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-medium text-[#0097A7]">{project.category}</span>
+                        <span className="font-medium text-[#007582]">{project.category}</span>
                         <span aria-hidden="true">·</span>
                         <span>{project.areaSqFt.toLocaleString()} sq. ft.</span>
                         <span aria-hidden="true">·</span>
@@ -161,8 +161,8 @@ export function PortfolioSection({ onSelectProjectForInquiry }: PortfolioSection
                     </div>
 
                     <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-700">
-                      <span className="text-slate-500">{project.status}</span>
-                      <span className="inline-flex items-center gap-1 text-[#0B2559] group-hover:text-[#0097A7] transition-colors whitespace-nowrap shrink-0">
+                      <span className="text-slate-600">{project.status}</span>
+                      <span className="inline-flex items-center gap-1 text-[#0B2559] group-hover:text-[#007582] transition-colors whitespace-nowrap shrink-0">
                         <span>View Specifications</span>
                         <ArrowUpRight
                           className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -202,7 +202,7 @@ export function PortfolioSection({ onSelectProjectForInquiry }: PortfolioSection
             >
             <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-medium text-[#0097A7]">
+                <p className="text-xs font-medium text-[#007582]">
                   {selectedProject.category} · {selectedProject.status}
                 </p>
                 <h3
@@ -271,7 +271,7 @@ export function PortfolioSection({ onSelectProjectForInquiry }: PortfolioSection
                   <ul className="space-y-2">
                     {selectedProject.materials.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-sm text-slate-600">
-                        <Check className="w-4 h-4 text-[#0097A7] shrink-0 mt-0.5" aria-hidden="true" />
+                        <Check className="w-4 h-4 text-[#007582] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}

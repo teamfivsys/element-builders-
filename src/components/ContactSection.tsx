@@ -3,11 +3,14 @@ import { CheckCircle2, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import {
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
+  FACEBOOK_URL,
   getWhatsAppHref,
+  INSTAGRAM_URL,
   OFFICE_SHARE_MAP_URL,
 } from '../data/projects';
 import { OfficeLocationMap } from './OfficeLocationMap';
 import { BlockReveal, SectionReveal } from './ScrollReveal';
+import { FacebookIcon, InstagramIcon } from './SocialIcons';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ContactSectionProps {
@@ -133,7 +136,7 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
           {/* Left Consultation Info */}
           <BlockReveal delay={0.04} className="lg:col-span-5 space-y-8">
             <div>
-              <p className="text-sm font-medium text-[#0097A7] mb-2">
+              <p className="text-sm font-medium text-[#007582] mb-2">
                 Schedule a Site Visit &amp; BOQ Review
               </p>
               <h2
@@ -209,10 +212,39 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
                     href={OFFICE_SHARE_MAP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#0097A7] hover:underline"
+                    className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#007582] hover:underline"
                   >
                     <span>View office pin on Google Maps</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="pt-2 flex items-center justify-between gap-4 border-t border-slate-100">
+                <div>
+                  <div className="font-semibold text-slate-900">Follow Ongoing Projects</div>
+                  <p className="text-xs text-slate-600">@element_builders01 · Site Reels &amp; Handovers</p>
+                </div>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Element Builders on Instagram"
+                    title="Instagram (@element_builders01)"
+                    className="w-11 h-11 rounded-full bg-[#F8FAFC] border border-slate-200 hover:bg-[#0B2559] hover:border-[#0B2559] text-slate-700 hover:text-white inline-flex items-center justify-center transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2559]"
+                  >
+                    <InstagramIcon className="w-5 h-5" />
+                  </a>
+                  <a
+                    href={FACEBOOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Element Builders on Facebook"
+                    title="Facebook (Element Builders)"
+                    className="w-11 h-11 rounded-full bg-[#F8FAFC] border border-slate-200 hover:bg-[#0B2559] hover:border-[#0B2559] text-slate-700 hover:text-white inline-flex items-center justify-center transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2559]"
+                  >
+                    <FacebookIcon className="w-5 h-5" />
                   </a>
                 </div>
               </div>
@@ -226,7 +258,7 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
           >
             {submitted ? (
               <div className="py-8 space-y-5">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-50 border border-teal-200 text-[#0097A7]">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-50 border border-teal-200 text-[#007582]">
                   <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
                 </div>
 
@@ -399,7 +431,7 @@ export function ContactSection({ prefilledScope, prefilledArea }: ContactSection
                 </div>
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-600">
                     Submits directly to Element Builders on WhatsApp ({CONTACT_PHONE_DISPLAY}).
                   </p>
                   <button

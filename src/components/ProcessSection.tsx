@@ -15,7 +15,7 @@ export function ProcessSection() {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
         >
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#0097A7] mb-2">
+            <p className="text-sm font-medium text-[#007582] mb-2">
               On-Site Process &amp; Accountability
             </p>
             <h2
@@ -55,7 +55,7 @@ export function ProcessSection() {
 
               <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                 <div>
-                  <div className="font-mono text-xs font-medium text-[#0097A7] mb-1">
+                  <div className="font-mono text-xs font-medium text-[#007582] mb-1">
                     {stage.step}
                   </div>
                   <h3 className="font-display text-lg font-bold text-slate-900 tracking-tight">
@@ -93,7 +93,7 @@ export function ProcessSection() {
             <div className="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <div className="space-y-1.5">
-                  <p className="text-sm font-medium text-[#0097A7]">
+                  <p className="text-sm font-medium text-[#007582]">
                     {FOUNDER_PROFILE.role}
                   </p>
                   <h3

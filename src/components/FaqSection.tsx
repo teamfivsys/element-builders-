@@ -18,7 +18,7 @@ export function FaqSection() {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
         >
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#0097A7] mb-2">
+            <p className="text-sm font-medium text-[#007582] mb-2">
               Project Planning &amp; Technical Answers
             </p>
             <h2
@@ -34,9 +34,9 @@ export function FaqSection() {
           </p>
         </motion.div>
 
-        <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
           {FAQS.map((item, idx) => (
-            <motion.div
+            <motion.article
               key={item.question}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -48,15 +48,15 @@ export function FaqSection() {
               }}
               className="pt-6 border-t border-slate-200 space-y-2.5"
             >
-              <dt className="font-display text-lg font-bold text-slate-900 tracking-tight leading-snug">
-                <h3>{item.question}</h3>
-              </dt>
-              <dd className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-[65ch]">
+              <h3 className="font-display text-lg font-bold text-slate-900 tracking-tight leading-snug">
+                {item.question}
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-[65ch]">
                 {item.answer}
-              </dd>
-            </motion.div>
+              </p>
+            </motion.article>
           ))}
-        </dl>
+        </div>
       </SectionReveal>
     </section>
   );

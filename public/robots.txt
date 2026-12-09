@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 
-# AI & Generative Search Crawlers (AEO / GEO)
 User-agent: Googlebot
 Allow: /
 
@@ -26,4 +25,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://elementbuilders.in/sitemap.xml

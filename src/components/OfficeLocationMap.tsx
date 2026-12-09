@@ -39,7 +39,7 @@ export function OfficeLocationMap() {
       {/* Studio Info & Single Primary Action */}
       <div className="lg:col-span-4 flex flex-col justify-between space-y-6">
         <div className="space-y-4">
-          <p className="text-sm font-medium text-[#0097A7]">
+          <p className="text-sm font-medium text-[#007582]">
             Visit Our Kochi Studio
           </p>
           <h3

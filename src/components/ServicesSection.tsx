@@ -13,7 +13,7 @@ export function ServicesSection() {
           transition={{ duration: 0.55, ease: ARCHITECTURAL_EASE }}
           className="max-w-2xl mb-10"
         >
-          <p className="text-sm font-medium text-[#0097A7] mb-2">
+          <p className="text-sm font-medium text-[#007582] mb-2">
             Capabilities &amp; Execution Scope
           </p>
           <h2
@@ -50,7 +50,7 @@ export function ServicesSection() {
                   <div className="flex items-center justify-between gap-4 mb-4">
                     <span
                       className={`font-mono text-xs font-semibold tabular-nums tracking-wider ${
-                        isPrimaryAnchor ? 'text-cyan-300' : 'text-[#0097A7]'
+                        isPrimaryAnchor ? 'text-cyan-300' : 'text-[#007582]'
                       }`}
                     >
                       {service.number}
@@ -83,7 +83,7 @@ export function ServicesSection() {
                   className={`pt-4 border-t text-xs font-medium ${
                     isPrimaryAnchor
                       ? 'border-white/15 text-cyan-200/90'
-                      : 'border-slate-200/80 text-slate-500'
+                      : 'border-slate-200/80 text-slate-600'
                   }`}
                 >
                   {service.specDetail}

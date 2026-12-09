@@ -37,6 +37,9 @@ export function Header({ onRequestEstimate }: HeaderProps) {
           <img
             src={BRAND_LOGO}
             alt="Element Builders"
+            width={36}
+            height={36}
+            decoding="async"
             className="w-9 h-9 rounded-full object-cover border border-slate-200"
           />
           <span className="font-display text-lg font-bold tracking-tight text-[#0B2559] whitespace-nowrap shrink-0">

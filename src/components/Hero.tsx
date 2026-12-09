@@ -217,7 +217,7 @@ export function Hero({ onRequestEstimate }: HeroProps) {
                 <div className="font-display text-2xl sm:text-3xl font-bold text-[#0B2559] tabular-nums tracking-tight">
                   {item.value}
                 </div>
-                <span className="font-mono text-[11px] font-medium text-slate-400 tabular-nums">
+                <span className="font-mono text-[11px] font-medium text-slate-600 tabular-nums">
                   0{idx + 1}
                 </span>
               </div>

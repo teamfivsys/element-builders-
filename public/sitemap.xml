@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
-    <loc>/</loc>
+    <loc>https://elementbuilders.in/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>/assets/aistudio/IMG-20261127-WA0101_d3b7270f.jpg</image:loc>
-      <image:title>Modern Timber &amp; Stone Cantilever Villa — Element Builders Kochi</image:title>
+      <image:loc>https://elementbuilders.in/assets/aistudio/IMG-20261127-WA0101_d3b7270f.jpg</image:loc>
+      <image:title>Modern Timber and Stone Cantilever Villa by Element Builders Kochi</image:title>
     </image:image>
     <image:image>
-      <image:loc>/assets/aistudio/IMG-20261127-WA0100_9b5c3a89.jpg</image:loc>
-      <image:title>Gable &amp; Arch Courtyard Residence — Element Builders Kochi</image:title>
+      <image:loc>https://elementbuilders.in/assets/aistudio/IMG-20261127-WA0100_9b5c3a89.jpg</image:loc>
+      <image:title>Gable and Arch Courtyard Residence by Element Builders Kochi</image:title>
     </image:image>
     <image:image>
-      <image:loc>/assets/aistudio/IMG-20261127-WA0102_05b4ee40.jpg</image:loc>
-      <image:title>Monsoon Louver &amp; Sage Residence — Element Builders Kochi</image:title>
+      <image:loc>https://elementbuilders.in/assets/aistudio/IMG-20261127-WA0102_05b4ee40.jpg</image:loc>
+      <image:title>Monsoon Louver and Sage Residence by Element Builders Kochi</image:title>
     </image:image>
-    <video:video>
-      <video:thumbnail_loc>/assets/video-posters/v02-evening.jpg</video:thumbnail_loc>
-      <video:title>Dar Al-Salam — Evening Interior &amp; Facade Tour</video:title>
-      <video:description>Completed Element Signature residence tour in Kochi by Element Builders.</video:description>
-      <video:content_loc>/assets/aistudio/VID-20261126-WA0189_40907a83.mp4</video:content_loc>
-    </video:video>
+    <image:image>
+      <image:loc>https://elementbuilders.in/assets/aistudio/file_0000000029a48208989db5dac0273203_c73fb2d6.png</image:loc>
+      <image:title>Hareesh Vigneshwar, Managing Partner at Element Builders</image:title>
+    </image:image>
   </url>
 </urlset>
