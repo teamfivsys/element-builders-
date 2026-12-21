@@ -10,7 +10,7 @@ import {
   type ProjectItem,
 } from '../data/projects';
 import { ResilientImage } from './ResilientImage';
-import { ARCHITECTURAL_EASE, SECTION_VIEWPORT, SectionReveal } from './ScrollReveal';
+import { ARCHITECTURAL_EASE, ImageSettle, SECTION_VIEWPORT, SectionReveal } from './ScrollReveal';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface PortfolioSectionProps {
@@ -132,11 +132,13 @@ export function PortfolioSection({ onSelectProjectForInquiry }: PortfolioSection
                       isHeroSpan ? 'aspect-[16/9] lg:aspect-[2/1]' : 'aspect-[4/3]'
                     }`}
                   >
-                    <ResilientImage
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                    />
+                    <ImageSettle delay={Math.min(index * 0.06, 0.24)} className="w-full h-full">
+                      <ResilientImage
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                      />
+                    </ImageSettle>
                   </div>
 
                   <div className="p-6 flex flex-col flex-1 justify-between gap-4">

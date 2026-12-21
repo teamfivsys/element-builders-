@@ -35,7 +35,8 @@ export default function App() {
     }
     const contactEl = document.getElementById('contact');
     if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      contactEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
     }
   };
 

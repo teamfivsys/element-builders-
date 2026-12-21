@@ -1,9 +1,16 @@
-import { motion } from 'motion/react';
+import { useRef } from 'react';
+import { motion, useScroll } from 'motion/react';
 import { FOUNDER_PROFILE, PROCESS_STAGES } from '../data/projects';
 import { ResilientImage } from './ResilientImage';
-import { ARCHITECTURAL_EASE, BlockReveal, SECTION_VIEWPORT, SectionReveal } from './ScrollReveal';
+import { ARCHITECTURAL_EASE, BlockReveal, ImageSettle, SECTION_VIEWPORT, SectionReveal } from './ScrollReveal';
 
 export function ProcessSection() {
+  const stagesRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: stagesRef,
+    offset: ['start end', 'end start'],
+  });
+
   return (
     <section id="process" className="py-16 lg:py-24 bg-[#F8FAFC] border-b border-slate-200/80 scroll-mt-16">
       <SectionReveal className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -31,7 +38,21 @@ export function ProcessSection() {
         </motion.div>
 
         {/* 4-Stage Real Photography Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div ref={stagesRef}>
+          <div aria-hidden="true" className="mb-8">
+            <div className="h-[3px] rounded-full bg-slate-200 overflow-hidden">
+              <motion.div
+                className="h-full w-full bg-[#007582] origin-left"
+                style={{ scaleX: scrollYProgress }}
+              />
+            </div>
+            <div className="mt-2 flex items-center justify-between font-mono text-[11px] tracking-wide text-slate-400 tabular-nums">
+              {PROCESS_STAGES.map((stage) => (
+                <span key={stage.step}>{stage.step}</span>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {PROCESS_STAGES.map((stage, index) => (
             <motion.article
               key={stage.step}
@@ -46,11 +67,13 @@ export function ProcessSection() {
               className="group bg-white border border-slate-200 hover:border-slate-300 transition-colors duration-200 rounded-xl overflow-hidden flex flex-col"
             >
               <div className="aspect-[4/5] w-full bg-slate-100 overflow-hidden">
-                <ResilientImage
-                  src={stage.image}
-                  alt={stage.imageAlt}
-                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                />
+                <ImageSettle delay={index * 0.08} className="w-full h-full">
+                  <ResilientImage
+                    src={stage.image}
+                    alt={stage.imageAlt}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                  />
+                </ImageSettle>
               </div>
 
               <div className="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -72,6 +95,7 @@ export function ProcessSection() {
               </div>
             </motion.article>
           ))}
+          </div>
         </div>
 
         {/* Managing Partner Leadership Feature */}

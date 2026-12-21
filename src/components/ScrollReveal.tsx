@@ -63,3 +63,25 @@ export function BlockReveal({
     </motion.div>
   );
 }
+
+interface ImageSettleProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  duration?: number;
+}
+
+/** Gently settles a photo from a slight scale inside its overflow-hidden frame. */
+export function ImageSettle({ children, className, delay = 0, duration = 0.8 }: ImageSettleProps) {
+  return (
+    <motion.div
+      initial={{ scale: 1.06 }}
+      whileInView={{ scale: 1 }}
+      viewport={SECTION_VIEWPORT}
+      transition={{ duration, delay, ease: ARCHITECTURAL_EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}

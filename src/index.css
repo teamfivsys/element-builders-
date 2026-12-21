@@ -9,6 +9,11 @@
 }
 
 @layer base {
+  html {
+    background-color: #F8FAFC;
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #F8FAFC;
