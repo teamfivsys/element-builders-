@@ -74,14 +74,14 @@ export const OFFICE_DIRECTIONS_URL =
   'https://www.google.com/maps/dir/?api=1&destination=Element+Builders&destination_place_id=ChIJM_vOzgcNCDsRlJ5g2sQibUM';
 
 export const FOUNDER_PROFILE: FounderProfile = {
-  name: 'Hareesh Vigneshwar',
+  name: 'Hareesh Haridas',
   role: 'Managing Partner',
   company: 'Element Builders',
   image: '/assets/aistudio/file_0000000029a48208989db5dac0273203_c73fb2d6.png',
-  imageAlt: 'Portrait of Hareesh Vigneshwar, Managing Partner at Element Builders',
+  imageAlt: 'Portrait of Hareesh Haridas, Managing Partner at Element Builders',
   quote:
     'A home is built once for generations—every stone foundation, material specification, and milestone schedule deserves personal engineering accountability from day one.',
-  bio: 'Leading Element Builders across Kakkanad, Infopark, and Aluva for over 15 years, Hareesh Vigneshwar personally oversees structural planning, transparent BOQ documentation, and on-site execution from Bhoomi Pooja through key handover.',
+  bio: 'Leading Element Builders across Kakkanad, Infopark, and Aluva for over 15 years, Hareesh Haridas personally oversees structural planning, transparent BOQ documentation, and on-site execution from Bhoomi Pooja through key handover.',
   credentials: ['Element Builders · Kochi', '15+ Years Residential Execution', 'Turnkey Design & Build'],
 };
 
